@@ -1,78 +1,48 @@
 # Linear Regression from Scratch
 
-## Overview
-This section implements Simple Linear Regression using Python and NumPy, without using Scikit-learn for the core algorithm.
+I built linear regression with NumPy to see how gradient descent works.
 
-The goal is to understand how a machine learning model learns its parameters through gradient descent.
+## The idea
+Fit a straight line to the data:
 
-## Mathematical Foundation
+$$\hat{y} = wx + b$$
 
-The model uses the equation:
+Training keeps adjusting `w` and `b` to make the mean squared error smaller:
 
-\[
-\hat{y}=wx+b
-\]
+$$MSE = \frac{1}{n}\sum (y_i - \hat{y}_i)^2$$
 
-Where:
-- `w` = weight (slope)
-- `b` = bias (intercept)
-- `x` = input
-- `ŷ` = predicted output
+## Files
+- `model.py`: the algorithm
+- `experiments.ipynb`: tests and graphs
 
-### Cost Function
+## Learning rate (1000 epochs, data: y = 2x + 1)
+| lr | w | b | MSE |
+|---|---|---|---|
+| 0.001 | 2.082 | 0.705 | 0.0159 |
+| 0.01 | 2.004 | 0.986 | 0.000036 |
+| 0.05 | 2.000 | 1.000 | 5e-17 |
+| 0.1 | diverged | diverged | 3e+272 |
 
-Mean Squared Error (MSE) measures the average squared difference between actual and predicted values.
+0.05 worked best. 0.001 was too slow and 0.1 blew up.
 
-\[
-MSE=\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2
-\]
+![Loss](loss.png)
 
-### Gradient Descent
+## Epochs (lr = 0.01)
+| epochs | w | b | MSE |
+|---|---|---|---|
+| 10 | 1.969 | 0.560 | 0.2865 |
+| 100 | 2.082 | 0.705 | 0.0159 |
+| 1000 | 2.004 | 0.986 | 0.000036 |
+| 5000 | 2.000 | 1.000 | 6e-17 |
 
-The model updates its weight and bias iteratively using gradients to reduce the cost function.
+More epochs got closer to the true line.
 
-## Implementation
+## Test on noisy data (80/20 split)
+| model | MAE | MSE | R² |
+|---|---|---|---|
+| Mine | 1.436 | 3.435 | 0.896 |
+| scikit-learn | 1.436 | 3.435 | 0.896 |
 
-Implemented using:
-- Python
-- NumPy
-- Matplotlib
+My model matches scikit-learn.
 
-The implementation includes:
-- Training data and predictions
-- MSE cost calculation
-- Gradient calculation
-- Weight and bias updates
-- Training over multiple epochs
-- MAE, MSE and R² evaluation
-- Regression line visualization
-- Training loss visualization
-
-## Experiments
-
-The implementation explores how different learning rates and epoch counts affect training.
-
-Observations:
-- A suitable learning rate allows the model to converge.
-- A very small learning rate results in slower convergence.
-- A very large learning rate can cause unstable training.
-- Increasing the number of epochs gives the model more opportunities to improve its parameters.
-
-## Results
-
-Using a learning rate of `0.01` and `1000` epochs:
-
-- Final weight: approximately `2.0039`
-- Final bias: approximately `0.9860`
-- Final MSE: approximately `0.0000357`
-- R²: approximately `0.999996`
-
-The model successfully learned a relationship close to the underlying equation:
-
-\[
-y=2x+1
-\]
-
-## Learning Outcome
-
-This implementation helped develop an understanding of linear regression, cost functions, gradients, parameter updates, learning rates and model evaluation.
+![Fit](fit.png)
