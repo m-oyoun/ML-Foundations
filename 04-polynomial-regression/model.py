@@ -1,5 +1,4 @@
 import numpy as np
-
 class PolynomialRegression:
     def __init__(self, degree=2, learning_rate=0.1, epochs=10000):
         self.degree = degree
