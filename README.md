@@ -1,50 +1,29 @@
-# ML-Foundations
-Mathematical implementations of fundamental machine learning algorithms using NumPy, with experiments, visualizations and comparisons against established ML libraries.
+# ML Foundations
+Core machine learning algorithms in Python and NumPy, with experiments, visualizations and comparisons against scikit-learn.
 
-## About
-This repository documents my learning and implementation of fundamental machine learning concepts, with an emphasis on understanding the mathematics behind each algorithm.
-Rather than relying entirely on existing machine learning libraries, I aim to implement core algorithms independently, conduct experiments, visualize their behavior, and compare selected implementations against established libraries such as Scikit-learn.
+## Contents
+| Folder | Topic | Highlights |
+|---|---|---|
+| 01 | Mathematical foundations | Math behind the algorithms |
+| 02 | Linear regression | Learning rate and epoch experiments |
+| 03 | Multiple linear regression | Feature scaling |
+| 04 | Polynomial regression | Fitting curves |
+| 05 | Logistic regression | Binary classification |
+| 06 | K-nearest neighbors | Choosing K |
+| 07 | Naive Bayes | Gaussian probabilities |
+| 08 | Decision trees | Gini splits and depth |
+| 09 | Random forests | Bagging and voting |
+| 10 | Clustering | K-means and hierarchical |
+| 11 | PCA | Dimensionality reduction |
+| 12 | Neural networks | Backpropagation |
+| 13 | Model evaluation | Precision, recall, ROC-AUC |
+| 14 | Hyperparameter tuning | Cross-validation and search |
 
-## Topics Covered
+## Setup
+```
+pip install numpy pandas matplotlib scikit-learn scipy ipykernel
+```
+Open any folder's `experiments.ipynb` and choose **Run All**.
 
-- Mathematical Foundations
-- Linear Regression
-- Gradient Descent
-- Logistic Regression
-- Polynomial Regression
-- K-Nearest Neighbors
-- Naive Bayes
-- Decision Trees
-- Random Forests
-- Support Vector Machines
-- Clustering
-- Principal Component Analysis (PCA)
-- Model Evaluation and Hyperparameter Tuning
-- Neural Networks From Scratch Using NumPy
-
-## Repository Structure
-
-Each topic will have its own directory containing relevant implementations, mathematical explanations, experiments, visualizations, and documentation.
-
-## Tools and Technologies
-- Python
-- NumPy
-- Pandas
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
-
-## Learning Approach
-For each algorithm, the focus is on:
-1. Understanding its mathematical foundations.
-2. Studying how the algorithm works.
-3. Implementing it independently.
-4. Testing it using appropriate datasets.
-5. Conducting experiments and visualizing results.
-6. Comparing implementations where appropriate.
-7. Documenting observations and limitations.
-
-## Objective
-To develop a strong understanding of machine learning through mathematical reasoning, independent implementation, and systematic experimentation.
-This repository is an ongoing learning and technical portfolio project.
+## Note
+Most datasets are synthetic and meant for learning, not real-world conclusions.
